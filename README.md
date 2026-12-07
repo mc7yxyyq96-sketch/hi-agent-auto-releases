@@ -21,8 +21,10 @@
 | macOS（Apple Silicon 压缩包） | [desktop-agent-0.3.0-arm64.zip](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-arm64.zip) | 155 MB | 便携解压 / 应用内自动更新包 |
 | macOS（Intel x64） | [desktop-agent-0.3.0-x64.dmg](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-x64.dmg) | 178 MB | 推荐首次安装（原生 Clang x64 C++ 护盾 + 多态加密） |
 | macOS（Intel x64 压缩包） | [desktop-agent-0.3.0-x64.zip](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-x64.zip) | 178 MB | 便携解压 / 应用内自动更新包 |
-| Windows 10/11（x64 安装版） | [desktop-agent-0.3.0-win-x64-setup.exe](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64-setup.exe) | 139 MB | **推荐**，原生 MSVC C++ 护盾 + V8 字节码 `DAE2`，支持应用内自动更新 |
-| Windows 10/11（x64 便携版） | [desktop-agent-0.3.0-win-x64-portable.exe](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64-portable.exe) | 139 MB | 免安装绿色版（原生 MSVC C++ 护盾 + V8 字节码 `DAE2`） |
+| Windows 10/11（x64 绿色压缩包） | [desktop-agent-0.3.0-win-x64.zip](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64.zip) | 185 MB | **Edge 首选推荐**，无 NSIS 自解压壳，解压后直接运行 `Hi Agent Auto\Hi Agent Auto.exe` |
+| Windows 10/11（x64 安装版压缩包） | [desktop-agent-0.3.0-win-x64-setup.zip](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64-setup.zip) | 139 MB | 安装向导压缩包，解压后双击 `setup.exe` 安装，支持应用内自动更新 |
+| Windows 10/11（x64 安装版直链） | [desktop-agent-0.3.0-win-x64-setup.exe](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64-setup.exe) | 139 MB | 原生 MSVC C++ 护盾 + V8 字节码 `DAE2`，支持应用内自动更新 |
+| Windows 10/11（x64 便携版直链） | [desktop-agent-0.3.0-win-x64-portable.exe](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64-portable.exe) | 139 MB | 单文件免安装版（原生 MSVC C++ 护盾 + V8 字节码 `DAE2`） |
 | Linux（x86_64 AppImage） | [desktop-agent-0.3.0-x86_64.AppImage](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-x86_64.AppImage) | 153 MB | 原生 GCC C++ 护盾 + V8 字节码 `DAE2` + Landlock，支持应用内原子替换 |
 | 校验清单 | [SHA256SUMS.txt](https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/SHA256SUMS.txt) | < 1 KB | 全部安装包与更新清单的 SHA-256 校验值 |
 
@@ -30,7 +32,7 @@
 
 - **macOS**：`shasum -a 256 -c SHA256SUMS.txt --ignore-missing`（或 `shasum -a 256 desktop-agent-0.3.0-arm64.dmg` 与 `SHA256SUMS.txt` 逐字比对）
 - **Linux**：`sha256sum -c SHA256SUMS.txt --ignore-missing`
-- **Windows (PowerShell)**：`Get-FileHash .\desktop-agent-0.3.0-win-x64-setup.exe -Algorithm SHA256`
+- **Windows (PowerShell)**：`Get-FileHash .\desktop-agent-0.3.0-win-x64.zip -Algorithm SHA256`
 
 ## 安装指南
 
@@ -46,8 +48,19 @@
 
 ### Windows
 
-1. 推荐下载 `desktop-agent-0.3.0-win-x64-setup.exe` 双击安装（支持自定义安装路径，后续支持应用内自动更新）。
-2. 当前安装包尚未配备商业代码签名证书，SmartScreen 可能提示“Windows 已保护你的电脑”。核对 `SHA256SUMS.txt` 无误后，点击 **更多信息 → 仍要运行** 即可。
+1. **推荐优先下载 `.zip` 压缩包**：
+   - `desktop-agent-0.3.0-win-x64.zip`：完整解压版（不含 NSIS 自解压壳，规避 Edge / Defender 对未签名 `.exe` 的误拦），解压后直接双击 `Hi Agent Auto\Hi Agent Auto.exe` 启动。
+   - `desktop-agent-0.3.0-win-x64-setup.zip`：标准安装向导压缩包，解压后双击 `desktop-agent-0.3.0-win-x64-setup.exe` 安装（支持自定义安装路径与应用内自动更新）。
+2. **若 Edge 浏览器提示“无法下载 - 出现问题。请重试，或联系你的组织。”**：
+   - 原因是未签名的 `.exe` 直链触发了 Edge SmartScreen / Windows Attachment Manager 或公司/学校账号的下载策略拦截。
+   - 请改下载上方 `.zip` 压缩包，或直接在 **PowerShell / 终端** 运行以下命令下载并自动校验 SHA-256：
+     ```powershell
+     curl.exe -fL -o desktop-agent-0.3.0-win-x64.zip https://github.com/mc7yxyyq96-sketch/hi-agent-auto-releases/releases/download/v0.3.0/desktop-agent-0.3.0-win-x64.zip
+     Get-FileHash .\desktop-agent-0.3.0-win-x64.zip -Algorithm SHA256
+     ```
+     （校验值应与 `SHA256SUMS.txt` 中 `44B03AD03D42AB9CFA7CB3C37093EA8B3DA0E3603926070DF096F7D42DF06B8E` 一致）
+   - 若为个人电脑仍被 Edge 拦截，可访问 `edge://policy` 检查是否残留组织策略，或在 `edge://settings/privacy` 中临时关闭 Microsoft Defender SmartScreen 后重试。
+3. 当前安装包尚未配备商业代码签名证书，首次运行 SmartScreen 可能提示“Windows 已保护你的电脑”。核对 `SHA256SUMS.txt` 无误后，点击 **更多信息 → 仍要运行** 即可。
 
 ### Linux（AppImage）
 
